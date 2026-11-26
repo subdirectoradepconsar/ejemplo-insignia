@@ -1,0 +1,167 @@
+<div id="consar-insignia-edx" style="box-sizing: border-box; max-width: 480px; margin: 24px auto; background-color: #ffffff; border-top: 6px solid #1b396a; border-right: 1px solid #dde4ee; border-bottom: 4px solid #b38e5d; border-left: 1px solid #dde4ee; border-radius: 12px; padding: 28px 24px; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #1f2a3d; box-shadow: 0 10px 28px rgba(27, 57, 106, 0.10); text-align: center;">
+  <div style="font-size: 12px; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase; color: #b38e5d; margin-bottom: 6px;">
+    APRENDEMX · CONSAR
+  </div>
+
+  <h3 style="margin: 0 0 8px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 22px; line-height: 1.3; color: #1b396a; font-weight: 700;">
+    Obtén tu Insignia Digital
+  </h3>
+
+  <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.5; color: #5a6982;">
+    Curso <strong style="color: #1b396a;">Educación Previsional y Ahorro para el Retiro</strong>
+  </p>
+
+  <div style="width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #b38e5d, transparent); margin: 0 auto 20px auto;"></div>
+
+  <div style="text-align: left; margin-bottom: 16px;">
+    <label for="consar-edx-nombre" style="display: block; font-size: 13.5px; font-weight: 700; color: #1b396a; margin-bottom: 6px;">
+      Nombre completo del participante
+    </label>
+    <input
+      type="text"
+      id="consar-edx-nombre"
+      maxlength="80"
+      autocomplete="name"
+      placeholder="Ej. María Fernanda López Hernández"
+      style="box-sizing: border-box; width: 100%; padding: 12px 14px; font-size: 15px; font-family: inherit; color: #1f2a3d; background-color: #f9fbfd; border: 1.5px solid #cbd5e1; border-radius: 8px; outline: none; transition: border-color 0.15s ease;"
+    />
+    <div id="consar-edx-error" role="alert" style="display: none; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #b91c1c;">
+      Por favor, escribe tu nombre completo antes de continuar.
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <button
+      type="button"
+      id="consar-edx-btn-linkedin"
+      style="box-sizing: border-box; width: 100%; padding: 13px 16px; background-color: #0a66c2; color: #ffffff; border: 2px solid #0a66c2; border-radius: 8px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.15s ease;"
+    >
+      <span>Añadir a mi perfil de LinkedIn</span>
+    </button>
+
+    <button
+      type="button"
+      id="consar-edx-btn-ver"
+      style="box-sizing: border-box; width: 100%; padding: 12px 16px; background-color: #ffffff; color: #1b396a; border: 2px solid #1b396a; border-radius: 8px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.15s ease;"
+    >
+      <span>Ver y descargar mi insignia (PNG)</span>
+    </button>
+  </div>
+
+  <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #eef2f7; font-size: 11.5px; color: #7b889e;">
+    Tu nombre se utilizará únicamente para emitir y validar tu credencial digital.
+  </div>
+</div>
+
+<script>
+(function () {
+  const URL_PUBLICA_INSIGNIA = "https://subdirectoradepconsar.github.io/ejemplo-insignia/index.html";
+
+  const NOMBRE_CURSO = "Educación Previsional y Ahorro para el Retiro";
+  const ORGANIZACION = "CONSAR";
+  const MESES = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+  ];
+
+  const inputNombre = document.getElementById("consar-edx-nombre");
+  const msgError = document.getElementById("consar-edx-error");
+  const btnLinkedIn = document.getElementById("consar-edx-btn-linkedin");
+  const btnVerPng = document.getElementById("consar-edx-btn-ver");
+
+  // Conserva el mismo folio durante la sesión si el nombre no cambia
+  let sesionCredencial = { nombre: "", folio: "", fecha: "", anio: "", mes: "" };
+
+  function generarCodigoAleatorio(longitud) {
+    const caracteres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let resultado = "";
+    if (window.crypto && window.crypto.getRandomValues) {
+      const valores = new Uint32Array(longitud);
+      window.crypto.getRandomValues(valores);
+      for (let i = 0; i < longitud; i++) {
+        resultado += caracteres[valores[i] % caracteres.length];
+      }
+    } else {
+      for (let i = 0; i < longitud; i++) {
+        resultado += caracteres.charAt(Math.floor(Math.random() * caracteres.length));
+      }
+    }
+    return resultado;
+  }
+
+  function obtenerDatosCredencial() {
+    const nombreLimpio = (inputNombre.value || "").replace(/\s+/g, " ").trim();
+
+    if (!nombreLimpio) {
+      msgError.style.display = "block";
+      inputNombre.style.borderColor = "#b91c1c";
+      inputNombre.focus();
+      return null;
+    }
+
+    msgError.style.display = "none";
+    inputNombre.style.borderColor = "#cbd5e1";
+
+    if (sesionCredencial.nombre !== nombreLimpio) {
+      const ahora = new Date();
+      const anio = String(ahora.getFullYear());
+      const mes = String(ahora.getMonth() + 1);
+      const fecha = ahora.getDate() + " de " + MESES[ahora.getMonth()] + " de " + anio;
+      const folio = "SAR-2026-" + generarCodigoAleatorio(4);
+
+      sesionCredencial = {
+        nombre: nombreLimpio,
+        folio: folio,
+        fecha: fecha,
+        anio: anio,
+        mes: mes
+      };
+    }
+
+    const separador = URL_PUBLICA_INSIGNIA.indexOf("?") === -1 ? "?" : "&";
+    const queryPublica =
+      "nombre=" + encodeURIComponent(sesionCredencial.nombre) +
+      "&folio=" + encodeURIComponent(sesionCredencial.folio) +
+      "&fecha=" + encodeURIComponent(sesionCredencial.fecha) +
+      "&anio=" + encodeURIComponent(sesionCredencial.anio) +
+      "&mes=" + encodeURIComponent(sesionCredencial.mes);
+
+    return {
+      datos: sesionCredencial,
+      urlPublica: URL_PUBLICA_INSIGNIA + separador + queryPublica
+    };
+  }
+
+  inputNombre.addEventListener("input", function () {
+    if (inputNombre.value.trim()) {
+      msgError.style.display = "none";
+      inputNombre.style.borderColor = "#1b396a";
+    }
+  });
+
+  btnLinkedIn.addEventListener("click", function () {
+    const credencial = obtenerDatosCredencial();
+    if (!credencial) return;
+
+    const d = credencial.datos;
+    const urlLinkedIn =
+      "https://www.linkedin.com/profile/add" +
+      "?startTask=CERTIFICATION_NAME" +
+      "&name=" + encodeURIComponent(NOMBRE_CURSO) +
+      "&organizationName=" + encodeURIComponent(ORGANIZACION) +
+      "&issueYear=" + encodeURIComponent(d.anio) +
+      "&issueMonth=" + encodeURIComponent(d.mes) +
+      "&certId=" + encodeURIComponent(d.folio) +
+      "&certUrl=" + encodeURIComponent(credencial.urlPublica);
+
+    window.open(urlLinkedIn, "_blank", "noopener,noreferrer");
+  });
+
+  btnVerPng.addEventListener("click", function () {
+    const credencial = obtenerDatosCredencial();
+    if (!credencial) return;
+
+    window.open(credencial.urlPublica, "_blank", "noopener,noreferrer");
+  });
+})();
+</script>

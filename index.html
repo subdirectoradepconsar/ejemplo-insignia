@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validación de Credencial Digital — Educación Previsional y Ahorro para el Retiro | CONSAR · aprendeMX</title>
+  <meta name="description" content="Credencial digital otorgada por CONSAR en aprendeMX al acreditar el curso Educación Previsional y Ahorro para el Retiro." />
+
+  <!-- Metadatos Open Graph para vista previa al compartir el enlace -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Credencial Digital: Educación Previsional y Ahorro para el Retiro — CONSAR · aprendeMX" />
+  <meta property="og:description" content="Validación pública de credencial digital emitida por la Comisión Nacional del Sistema de Ahorro para el Retiro (CONSAR) a través de aprendeMX." />
+  <meta property="og:image" content="https://subdirectoradepconsar.github.io/ejemplo-insignia/insignia.png" />
+  <meta property="og:url" content="https://subdirectoradepconsar.github.io/ejemplo-insignia/" />
+
+  <script>
+    // Respaldo SVG dorado institucional disponible desde antes de cargar el DOM
+    window.__FALLBACK_BADGE_SVG =
+      "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">' +
+          '<defs>' +
+            '<linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#ebd3a7"/>' +
+              '<stop offset="45%" stop-color="#b38e5d"/>' +
+              '<stop offset="100%" stop-color="#836236"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#244b8a"/>' +
+              '<stop offset="100%" stop-color="#1b396a"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<circle cx="130" cy="130" r="122" fill="url(#goldGrad)"/>' +
+          '<circle cx="130" cy="130" r="112" fill="#ffffff"/>' +
+          '<circle cx="130" cy="130" r="104" fill="url(#navyGrad)"/>' +
+          '<circle cx="130" cy="130" r="95" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="4 3"/>' +
+          '<polygon points="130,48 144,88 186,88 152,113 165,153 130,129 95,153 108,113 74,88 116,88" fill="url(#goldGrad)"/>' +
+          '<circle cx="130" cy="106" r="16" fill="#1b396a"/>' +
+          '<path d="M123 106 l5 5 l10 -11" fill="none" stroke="#ebd3a7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<rect x="64" y="166" width="132" height="24" rx="12" fill="url(#goldGrad)"/>' +
+          '<text x="130" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="bold" letter-spacing="1.5" fill="#1b396a">CONSAR · MX</text>' +
+          '<text x="130" y="207" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="1.8" fill="#ebd3a7">INSIGNIA OFICIAL</text>' +
+        '</svg>'
+      );
+  </script>
+
+  <style>
+    :root {
+      --navy: #1b396a;
+      --navy-dark: #13284c;
+      --navy-soft: #eef3fa;
+      --gold: #b38e5d;
+      --gold-light: #dfc59c;
+      --gold-dark: #8c6b3f;
+      --gold-soft: #faf6f0;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #1f2a3d;
+      --muted: #5a6982;
+      --border: #dde4ee;
+      --linkedin: #0a66c2;
+      --linkedin-dark: #084e96;
+      --verified-bg: #edf7f1;
+      --verified-ink: #1e6f43;
+      --shadow: 0 14px 38px rgba(27, 57, 106, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(179, 142, 93, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(27, 57, 106, 0.08) 0%, transparent 45%);
+      color: var(--ink);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      line-height: 1.5;
+    }
+
+    .credential-card {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      border-radius: 16px;
+      border-top: 7px solid var(--navy);
+      border-bottom: 7px solid var(--gold);
+      box-shadow: var(--shadow);
+      padding: 40px 36px 36px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .credential-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(179, 142, 93, 0.45);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .header-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .header-eyebrow .dot {
+      color: var(--gold);
+      margin: 0 4px;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--verified-bg);
+      color: var(--verified-ink);
+      border: 1px solid rgba(30, 111, 67, 0.22);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 22px;
+    }
+
+    .verified-pill svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .badge-container {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(27, 57, 106, 0.18));
+    }
+
+    .cert-intro {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .participant-name {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.65rem, 4.2vw, 2.3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.22;
+      margin-bottom: 14px;
+      word-break: break-word;
+      padding: 0 8px;
+    }
+
+    .gold-divider {
+      width: 110px;
+      height: 2px;
+      margin: 0 auto 16px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .cert-subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .course-title {
+      font-size: clamp(1.12rem, 2.8vw, 1.35rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 22px;
+      padding: 0 10px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      text-align: left;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .meta-value.folio-code {
+      font-family: "Consolas", "Courier New", monospace;
+      color: var(--gold-dark);
+      font-size: 0.98rem;
+      letter-spacing: 0.03em;
+    }
+
+    .actions-group {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+    }
+
+    .btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .btn-linkedin-profile {
+      background-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(27, 57, 106, 0.22);
+    }
+
+    .btn-linkedin-profile:hover {
+      background-color: var(--navy-dark);
+    }
+
+    .btn-download {
+      background-color: var(--gold-soft);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .btn-download:hover {
+      background-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-linkedin-share {
+      background-color: #ffffff;
+      color: var(--linkedin);
+      border-color: var(--linkedin);
+    }
+
+    .btn-linkedin-share:hover {
+      background-color: var(--linkedin);
+      color: #ffffff;
+    }
+
+    .card-footer {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      .credential-card {
+        padding: 32px 20px 28px;
+      }
+
+      .badge-container {
+        width: 176px;
+        height: 176px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="credential-card" aria-labelledby="participantName">
+    <p class="header-eyebrow">APRENDEMX <span class="dot">·</span> CONSAR</p>
+
+    <div class="verified-pill" role="status">
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+      </svg>
+      <span>Credencial Digital Verificada</span>
+    </div>
+
+    <div class="badge-container">
+      <div class="badge-frame">
+        <img
+          id="badgeImage"
+          src="./insignia.png"
+          alt="Insignia oficial del curso Educación Previsional y Ahorro para el Retiro"
+          onerror="this.onerror=null;this.dataset.fallback='true';this.src=window.__FALLBACK_BADGE_SVG;"
+        />
+      </div>
+    </div>
+
+    <p class="cert-intro">Se otorga la presente insignia a</p>
+    <h1 id="participantName" class="participant-name">Participante Acreditado</h1>
+
+    <div class="gold-divider" aria-hidden="true"></div>
+
+    <p class="cert-subtitle">por haber acreditado satisfactoriamente el curso</p>
+    <h2 id="courseName" class="course-title">Educación Previsional y Ahorro para el Retiro</h2>
+
+    <section class="meta-grid" aria-label="Detalles de validación de la credencial">
+      <div class="meta-item">
+        <span class="meta-label">Fecha de emisión</span>
+        <span id="credentialDate" class="meta-value">—</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Folio de validación</span>
+        <span id="credentialFolio" class="meta-value folio-code">—</span>
+      </div>
+    </section>
+
+    <div class="actions-group">
+      <button type="button" id="btnAddLinkedIn" class="btn btn-linkedin-profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+        </svg>
+        <span>Añadir a mi perfil de LinkedIn</span>
+      </button>
+
+      <button type="button" id="btnDownloadPng" class="btn btn-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Descargar Insignia (PNG)</span>
+      </button>
+
+      <button type="button" id="btnShareLinkedIn" class="btn btn-linkedin-share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+        <span>Compartir en publicación de LinkedIn</span>
+      </button>
+    </div>
+
+    <p class="card-footer">
+      Comisión Nacional del Sistema de Ahorro para el Retiro · Plataforma MéxicoX / aprendeMX
+    </p>
+  </main>
+
+  <!-- Canvas oculto para generación y descarga de la insignia PNG -->
+  <canvas id="badgeCanvas" width="1200" height="1500" hidden aria-hidden="true"></canvas>
+
+  <script>
+    (function () {
+      var COURSE_NAME = "Educación Previsional y Ahorro para el Retiro";
+      var ORG_NAME = "CONSAR";
+      var NAVY = "#1b396a";
+      var GOLD = "#b38e5d";
+      var GOLD_DARK = "#8c6b3f";
+
+      var MESES = [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+      ];
+
+      function cleanParam(value) {
+        if (!value) return "";
+        return value.replace(/\s+/g, " ").trim();
+      }
+
+      function parseMonth(rawMes, fallbackMonth) {
+        if (!rawMes) return fallbackMonth;
+        var trimmed = rawMes.trim().toLowerCase();
+        var num = parseInt(trimmed, 10);
+        if (!isNaN(num) && num >= 1 && num <= 12) {
+          return num;
+        }
+        var idx = MESES.indexOf(trimmed);
+        if (idx !== -1) {
+          return idx + 1;
+        }
+        return fallbackMonth;
+      }
+
+      function parseYear(rawAnio, fallbackYear) {
+        if (!rawAnio) return fallbackYear;
+        var num = parseInt(rawAnio.trim(), 10);
+        if (!isNaN(num) && num >= 2000 && num <= 2100) {
+          return num;
+        }
+        return fallbackYear;
+      }
+
+      // 1. Lectura de parámetros URL con valores por defecto elegantes
+      var now = new Date();
+      var params = new URLSearchParams(window.location.search);
+
+      var rawNombre = cleanParam(params.get("nombre"));
+      var rawFolio = cleanParam(params.get("folio"));
+      var rawFecha = cleanParam(params.get("fecha"));
+      var rawAnio = cleanParam(params.get("anio"));
+      var rawMes = cleanParam(params.get("mes"));
+
+      var issueYear = parseYear(rawAnio, now.getFullYear());
+      var issueMonth = parseMonth(rawMes, now.getMonth() + 1);
+
+      var nombre = rawNombre || "Participante Acreditado";
+      var folio = rawFolio || ("CONSAR-" + issueYear + "-0001");
+
+      var fechaPorDefecto = rawAnio || rawMes
+        ? (MESES[issueMonth - 1].charAt(0).toUpperCase() + MESES[issueMonth - 1].slice(1) + " de " + issueYear)
+        : (now.getDate() + " de " + MESES[now.getMonth()] + " de " + now.getFullYear());
+
+      var fecha = rawFecha || fechaPorDefecto;
+
+      // 2. Renderizado en la tarjeta
+      document.getElementById("participantName").textContent = nombre;
+      document.getElementById("credentialDate").textContent = fecha;
+      document.getElementById("credentialFolio").textContent = folio;
+
+      if (rawNombre) {
+        document.title = "Credencial de " + nombre + " — " + COURSE_NAME + " | CONSAR · aprendeMX";
+      }
+
+      // 3. Botón 1: Añadir a mi perfil de LinkedIn
+      document.getElementById("btnAddLinkedIn").addEventListener("click", function () {
+        var certUrlEncoded = encodeURIComponent(window.location.href);
+        var linkedInAddUrl =
+          "https://www.linkedin.com/profile/add" +
+          "?startTask=CERTIFICATION_NAME" +
+          "&name=" + encodeURIComponent(COURSE_NAME) +
+          "&organizationName=" + encodeURIComponent(ORG_NAME) +
+          "&issueYear=" + encodeURIComponent(String(issueYear)) +
+          "&issueMonth=" + encodeURIComponent(String(issueMonth)) +
+          "&certId=" + encodeURIComponent(folio) +
+          "&certUrl=" + certUrlEncoded;
+
+        window.open(linkedInAddUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // 4. Botón 3: Compartir en publicación de LinkedIn
+      document.getElementById("btnShareLinkedIn").addEventListener("click", function () {
+        var shareUrl =
+          "https://www.linkedin.com/sharing/share-offsite/?url=" +
+          encodeURIComponent(window.location.href);
+
+        window.open(shareUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // 5. Botón 2: Descargar Insignia (PNG) usando el <canvas> oculto
+      function loadImageForCanvas(src) {
+        return new Promise(function (resolve, reject) {
+          var img = new Image();
+          img.onload = function () { resolve(img); };
+          img.onerror = reject;
+          img.src = src;
+        });
+      }
+
+      function fitFontSize(ctx, text, maxWidth, startSize, minSize, fontTemplate) {
+        var size = startSize;
+        while (size > minSize) {
+          ctx.font = fontTemplate.replace("{size}", String(size));
+          if (ctx.measureText(text).width <= maxWidth) {
+            break;
+          }
+          size -= 2;
+        }
+        return size;
+      }
+
+      function wrapCourseText(ctx, text, maxWidth) {
+        var words = text.split(" ");
+        var lines = [];
+        var current = "";
+        for (var i = 0; i < words.length; i++) {
+          var testLine = current ? current + " " + words[i] : words[i];
+          if (ctx.measureText(testLine).width > maxWidth && current) {
+            lines.push(current);
+            current = words[i];
+          } else {
+            current = testLine;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function renderCredentialCanvas(badgeImg) {
+        var canvas = document.getElementById("badgeCanvas");
+        var W = canvas.width;
+        var H = canvas.height;
+        var ctx = canvas.getContext("2d");
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Fondo institucional claro
+        ctx.fillStyle = "#f4f6f9";
+        ctx.fillRect(0, 0, W, H);
+
+        // Tarjeta blanca interior
+        var cardX = 56, cardY = 56, cardW = W - 112, cardH = H - 112;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(cardX, cardY, cardW, cardH);
+
+        // Franjas institucionales superior (azul marino) e inferior (dorado)
+        ctx.fillStyle = NAVY;
+        ctx.fillRect(cardX, cardY, cardW, 18);
+
+        ctx.fillStyle = GOLD;
+        ctx.fillRect(cardX, cardY + cardH - 18, cardW, 18);
+
+        // Marco fino dorado interior
+        ctx.strokeStyle = "rgba(179, 142, 93, 0.65)";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(cardX + 28, cardY + 38, cardW - 56, cardH - 76);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+
+        // Encabezado APRENDEMX · CONSAR
+        ctx.fillStyle = NAVY;
+        ctx.font = "bold 30px 'Segoe UI', Arial, sans-serif";
+        if ("letterSpacing" in ctx) ctx.letterSpacing = "7px";
+        ctx.fillText("APRENDEMX · CONSAR", W / 2, 168);
+        if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+
+        // Subtítulo de credencial
+        ctx.fillStyle = GOLD_DARK;
+        ctx.font = "bold 24px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText("CREDENCIAL DIGITAL VERIFICADA", W / 2, 214);
+
+        // Insignia centrada a tamaño completo (respeta escudo hexagonal transparente)
+        var cx = W / 2;
+        var cy = 500;
+        var maxDim = 450;
+
+        ctx.save();
+        ctx.shadowColor = "rgba(27, 57, 106, 0.20)";
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 12;
+
+        var imgW = badgeImg.naturalWidth || 500;
+        var imgH = badgeImg.naturalHeight || 500;
+        var scale = Math.min(maxDim / imgW, maxDim / imgH);
+        var drawW = imgW * scale;
+        var drawH = imgH * scale;
+        ctx.drawImage(badgeImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+        ctx.restore();
+
+        // Texto: otorgamiento y nombre del participante
+        ctx.fillStyle = "#5a6982";
+        ctx.font = "600 26px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText("OTORGADA A", W / 2, 790);
+
+        ctx.fillStyle = NAVY;
+        fitFontSize(ctx, nombre, W - 240, 68, 28, "bold {size}px Georgia, 'Times New Roman', serif");
+        ctx.fillText(nombre, W / 2, 872);
+
+        // Línea divisoria dorada
+        var lineGrad = ctx.createLinearGradient(W / 2 - 180, 0, W / 2 + 180, 0);
+        lineGrad.addColorStop(0, "rgba(179, 142, 93, 0)");
+        lineGrad.addColorStop(0.5, GOLD);
+        lineGrad.addColorStop(1, "rgba(179, 142, 93, 0)");
+        ctx.fillStyle = lineGrad;
+        ctx.fillRect(W / 2 - 180, 906, 360, 3);
+
+        // Texto del curso
+        ctx.fillStyle = "#5a6982";
+        ctx.font = "28px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText("Por acreditar satisfactoriamente el curso", W / 2, 968);
+
+        ctx.fillStyle = "#1f2a3d";
+        ctx.font = "bold 42px 'Segoe UI', Arial, sans-serif";
+        var courseLines = wrapCourseText(ctx, COURSE_NAME, W - 240);
+        var courseY = 1032;
+        for (var j = 0; j < courseLines.length; j++) {
+          ctx.fillText(courseLines[j], W / 2, courseY + j * 52);
+        }
+
+        // Recuadro inferior de metadatos (fecha y folio)
+        var metaBoxY = 1155;
+        ctx.fillStyle = "#eef3fa";
+        ctx.fillRect(140, metaBoxY, W - 280, 150);
+        ctx.strokeStyle = "#dde4ee";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(140, metaBoxY, W - 280, 150);
+
+        ctx.fillStyle = "#5a6982";
+        ctx.font = "26px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText("Fecha de emisión: " + fecha, W / 2, metaBoxY + 58);
+
+        ctx.fillStyle = GOLD_DARK;
+        ctx.font = "bold 32px Consolas, 'Courier New', monospace";
+        ctx.fillText("Folio: " + folio, W / 2, metaBoxY + 112);
+
+        // Pie institucional
+        ctx.fillStyle = "#7b889e";
+        ctx.font = "22px 'Segoe UI', Arial, sans-serif";
+        ctx.fillText("Comisión Nacional del Sistema de Ahorro para el Retiro (CONSAR) · aprendeMX", W / 2, 1380);
+
+        return canvas;
+      }
+
+      function buildSafeFileName(participantName) {
+        var safe = participantName
+          .replace(/[\\/:*?"<>|]+/g, "")
+          .replace(/\s+/g, "_")
+          .trim();
+        return "Insignia_" + (safe || "Participante") + ".png";
+      }
+
+      function triggerDownload(dataUrl, fileName) {
+        var link = document.createElement("a");
+        link.download = fileName;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      document.getElementById("btnDownloadPng").addEventListener("click", function () {
+        var domImg = document.getElementById("badgeImage");
+        var preferredSrc =
+          domImg.dataset.fallback === "true"
+            ? window.__FALLBACK_BADGE_SVG
+            : (domImg.currentSrc || domImg.src || "./insignia.png");
+
+        var fileName = buildSafeFileName(nombre);
+
+        loadImageForCanvas(preferredSrc)
+          .then(function (loadedImg) {
+            try {
+              var canvas = renderCredentialCanvas(loadedImg);
+              var dataUrl = canvas.toDataURL("image/png");
+              triggerDownload(dataUrl, fileName);
+            } catch (taintedError) {
+              // Si se abre mediante file:// y el navegador restringe exportar PNG local, usar respaldo SVG
+              return loadImageForCanvas(window.__FALLBACK_BADGE_SVG).then(function (fallbackImg) {
+                var cleanCanvas = renderCredentialCanvas(fallbackImg);
+                triggerDownload(cleanCanvas.toDataURL("image/png"), fileName);
+              });
+            }
+          })
+          .catch(function () {
+            loadImageForCanvas(window.__FALLBACK_BADGE_SVG).then(function (fallbackImg) {
+              var cleanCanvas = renderCredentialCanvas(fallbackImg);
+              triggerDownload(cleanCanvas.toDataURL("image/png"), fileName);
+            });
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
