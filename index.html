@@ -6,10 +6,13 @@
   <title>Validación de Credencial Digital — Educación Previsional y Ahorro para el Retiro | CONSAR · aprendeMX</title>
   <meta name="description" content="Credencial digital otorgada por CONSAR en aprendeMX al acreditar el curso Educación Previsional y Ahorro para el Retiro." />
 
-  <!-- Metadatos Open Graph para vista previa al compartir el enlace -->
+  <!-- =====================================================================
+       METADATOS OPEN GRAPH (Vista previa en LinkedIn y redes sociales)
+       Si cambias de repositorio/usuario, actualiza también el dominio aquí:
+       ===================================================================== -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Credencial Digital: Educación Previsional y Ahorro para el Retiro — CONSAR · aprendeMX" />
-  <meta property="og:description" content="Validación pública de credencial digital emitida por la Comisión Nacional del Sistema de Ahorro para el Retiro (CONSAR) a través de aprendeMX." />
+  <meta property="og:title" content="Insignia de Educación Previsional y Ahorro para el Retiro - CONSAR" />
+  <meta property="og:description" content="Reconocimiento oficial por concluir el curso en Cursos @prende.mx" />
   <meta property="og:image" content="https://subdirectoradepconsar.github.io/ejemplo-insignia/insignia.png" />
   <meta property="og:url" content="https://subdirectoradepconsar.github.io/ejemplo-insignia/" />
 
@@ -323,6 +326,24 @@
       color: #ffffff;
     }
 
+    .linkedin-tip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: var(--gold-soft);
+      border: 1px solid rgba(179, 142, 93, 0.38);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--muted);
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+
+    .linkedin-tip strong {
+      color: var(--navy);
+    }
+
     .card-footer {
       margin-top: 22px;
       font-size: 0.78rem;
@@ -413,9 +434,13 @@
           <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
           <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
         </svg>
-        <span>Compartir en publicación de LinkedIn</span>
+        <span>Compartir en mi inicio de LinkedIn</span>
       </button>
     </div>
+
+    <p class="linkedin-tip">
+      <strong>Tip:</strong> En el formulario de LinkedIn, selecciona <strong>CONSAR</strong> en el menú desplegable de empresa emisora para que aparezca el logo oficial.
+    </p>
 
     <p class="card-footer">
       Comisión Nacional del Sistema de Ahorro para el Retiro · Plataforma MéxicoX / aprendeMX
@@ -427,6 +452,12 @@
 
   <script>
     (function () {
+      // =======================================================================
+      // CONFIGURACIÓN DE TU ENLACE PÚBLICO DE GITHUB PAGES:
+      // Pega aquí tu enlace real de GitHub Pages (asegúrate de terminar con "/"):
+      // =======================================================================
+      const BASE_URL = "https://subdirectoradepconsar.github.io/ejemplo-insignia/";
+
       var COURSE_NAME = "Educación Previsional y Ahorro para el Retiro";
       var ORG_NAME = "CONSAR";
       var NAVY = "#1b396a";
@@ -497,27 +528,29 @@
         document.title = "Credencial de " + nombre + " — " + COURSE_NAME + " | CONSAR · aprendeMX";
       }
 
-      // 3. Botón 1: Añadir a mi perfil de LinkedIn
+      // 3. Botón 1: Añadir a mi perfil de LinkedIn (sin organizationId)
       document.getElementById("btnAddLinkedIn").addEventListener("click", function () {
-        var certUrlEncoded = encodeURIComponent(window.location.href);
         var linkedInAddUrl =
-          "https://www.linkedin.com/profile/add" +
-          "?startTask=CERTIFICATION_NAME" +
+          "https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME" +
           "&name=" + encodeURIComponent(COURSE_NAME) +
           "&organizationName=" + encodeURIComponent(ORG_NAME) +
           "&issueYear=" + encodeURIComponent(String(issueYear)) +
           "&issueMonth=" + encodeURIComponent(String(issueMonth)) +
           "&certId=" + encodeURIComponent(folio) +
-          "&certUrl=" + certUrlEncoded;
+          "&certUrl=" + encodeURIComponent(window.location.href);
 
         window.open(linkedInAddUrl, "_blank", "noopener,noreferrer");
       });
 
-      // 4. Botón 3: Compartir en publicación de LinkedIn
+      // 4. Botón 3: Compartir en mi inicio de LinkedIn (publicación personalizada con vista previa)
       document.getElementById("btnShareLinkedIn").addEventListener("click", function () {
+        var mensajePrellenado =
+          "¡Concluí satisfactoriamente el curso de Educación Previsional y Ahorro para el Retiro impartido por CONSAR en @prende.mx! 🎓💼\n\n";
+        var urlDestino = window.location.protocol.indexOf("http") === 0 ? window.location.href : BASE_URL;
         var shareUrl =
-          "https://www.linkedin.com/sharing/share-offsite/?url=" +
-          encodeURIComponent(window.location.href);
+          "https://www.linkedin.com/feed/?shareActive=true&text=" +
+          encodeURIComponent(mensajePrellenado) +
+          (urlDestino === window.location.href ? encodeURIComponent(window.location.href) : encodeURIComponent(BASE_URL));
 
         window.open(shareUrl, "_blank", "noopener,noreferrer");
       });
