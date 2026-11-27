@@ -58,7 +58,7 @@
   const URL_PUBLICA_INSIGNIA = "https://subdirectoradepconsar.github.io/ejemplo-insignia/";
 
   const NOMBRE_CURSO = "Educación Previsional y Ahorro para el Retiro";
-  const ORGANIZACION = "CONSAR";
+  const CONSAR_LINKEDIN_ORG_ID = "64671088"; // https://www.linkedin.com/company/consar-mx/
   const MESES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
@@ -148,7 +148,7 @@
       "https://www.linkedin.com/profile/add" +
       "?startTask=CERTIFICATION_NAME" +
       "&name=" + encodeURIComponent(NOMBRE_CURSO) +
-      "&organizationName=" + encodeURIComponent(ORGANIZACION) +
+      "&organizationId=" + encodeURIComponent(CONSAR_LINKEDIN_ORG_ID) +
       "&issueYear=" + encodeURIComponent(d.anio) +
       "&issueMonth=" + encodeURIComponent(d.mes) +
       "&certId=" + encodeURIComponent(d.folio) +
