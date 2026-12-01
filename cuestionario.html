@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- IMPORTANTE: Este <title> debe coincidir exactamente con el atributo title="" de <jsinput> en Open edX -->
+  <title>Simulacro Educación Previsional CONSAR</title>
+  <style>
+    :root {
+      --guinda-oscuro: #691C32;
+      --guinda: #9F2241;
+      --guinda-suave: #FDF2F4;
+      --dorado: #BC955C;
+      --dorado-oscuro: #8E6B35;
+      --dorado-suave: #FAF6EE;
+      --verde: #235B4E;
+      --verde-suave: #EDF6F3;
+      --fondo: #F6F5F2;
+      --superficie: #FFFFFF;
+      --texto: #1F2937;
+      --texto-secundario: #57606A;
+      --borde: #DEDAD2;
+      --sombra: 0 6px 22px rgba(31, 41, 55, 0.07);
+      --radio: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--fondo);
+      color: var(--texto);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 16px;
+    }
+
+    .quiz-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--superficie);
+      border-radius: var(--radio);
+      border: 1px solid var(--borde);
+      border-top: 6px solid var(--guinda-oscuro);
+      border-bottom: 4px solid var(--dorado);
+      box-shadow: var(--sombra);
+      overflow: hidden;
+    }
+
+    /* Encabezado institucional */
+    .quiz-header {
+      padding: 22px 26px 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBF9F6 100%);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--guinda);
+      margin-bottom: 6px;
+    }
+
+    .eyebrow-dot {
+      color: var(--dorado);
+    }
+
+    .quiz-title {
+      font-size: clamp(1.2rem, 2.6vw, 1.48rem);
+      font-weight: 800;
+      color: var(--guinda-oscuro);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .quiz-instructions {
+      font-size: 0.92rem;
+      color: var(--texto-secundario);
+    }
+
+    /* Barra de progreso y estado */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 26px;
+      background: var(--dorado-suave);
+      border-bottom: 1px solid #EAE1D0;
+      font-size: 0.85rem;
+    }
+
+    .progress-info {
+      font-weight: 700;
+      color: var(--guinda-oscuro);
+    }
+
+    .progress-track {
+      flex: 1 1 180px;
+      max-width: 260px;
+      height: 8px;
+      background: #E6DEC8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--guinda), var(--dorado));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Resumen de calificación */
+    .score-banner {
+      display: none;
+      margin: 20px 26px 0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      border-left: 5px solid var(--verde);
+      background: var(--verde-suave);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .score-banner.visible {
+      display: flex;
+    }
+
+    .score-banner.low-score {
+      border-left-color: var(--guinda);
+      background: var(--guinda-suave);
+    }
+
+    .score-banner.mid-score {
+      border-left-color: var(--dorado);
+      background: var(--dorado-suave);
+    }
+
+    .score-summary-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--texto);
+    }
+
+    .score-summary-sub {
+      font-size: 0.86rem;
+      color: var(--texto-secundario);
+      margin-top: 2px;
+    }
+
+    .score-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      background: var(--verde);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .score-banner.low-score .score-pill {
+      background: var(--guinda);
+    }
+
+    .score-banner.mid-score .score-pill {
+      background: var(--dorado-oscuro);
+    }
+
+    /* Lista de preguntas */
+    .questions-container {
+      padding: 20px 26px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .question-card {
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 18px 20px;
+      background: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card.is-correct {
+      border-color: var(--verde);
+      background: #FBFDFC;
+    }
+
+    .question-card.is-incorrect {
+      border-color: var(--guinda);
+      background: #FFFCFD;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .question-number {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dorado-oscuro);
+      background: var(--dorado-suave);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #E8DEC8;
+    }
+
+    .question-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .question-card.is-correct .question-badge {
+      display: inline-block;
+      background: var(--verde-suave);
+      color: var(--verde);
+    }
+
+    .question-card.is-incorrect .question-badge {
+      display: inline-block;
+      background: var(--guinda-suave);
+      color: var(--guinda);
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--texto);
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--borde);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #FAFAFA;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      font-size: 0.93rem;
+      color: var(--texto);
+    }
+
+    .option-label:hover {
+      border-color: var(--dorado);
+      background: #FFFFFF;
+    }
+
+    .option-label.selected {
+      border-color: var(--guinda-oscuro);
+      background: #FDF9FA;
+      font-weight: 600;
+    }
+
+    .option-label.correct-choice {
+      border-color: var(--verde);
+      background: var(--verde-suave);
+      color: #143B32;
+      font-weight: 600;
+    }
+
+    .option-label.wrong-choice {
+      border-color: var(--guinda);
+      background: var(--guinda-suave);
+      color: var(--guinda-oscuro);
+    }
+
+    .option-radio {
+      margin-top: 3px;
+      accent-color: var(--guinda-oscuro);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--guinda-oscuro);
+      min-width: 18px;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      background: #F8F9FA;
+      border-left: 3px solid var(--dorado);
+      color: var(--texto-secundario);
+    }
+
+    .question-card.is-correct .feedback-box,
+    .question-card.is-incorrect .feedback-box {
+      display: block;
+    }
+
+    .question-card.is-correct .feedback-box {
+      border-left-color: var(--verde);
+      background: var(--verde-suave);
+      color: #1B463C;
+    }
+
+    .question-card.is-incorrect .feedback-box {
+      border-left-color: var(--guinda);
+      background: var(--guinda-suave);
+      color: var(--guinda-oscuro);
+    }
+
+    /* Pie de acciones */
+    .quiz-actions {
+      padding: 16px 26px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--dorado);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--guinda-oscuro);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--guinda);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--verde);
+      border-color: var(--verde);
+    }
+
+    .btn-secondary:hover {
+      background: var(--verde-suave);
+    }
+
+    .edx-hint {
+      font-size: 0.8rem;
+      color: var(--texto-secundario);
+    }
+
+    .warning-msg {
+      display: none;
+      margin: 0 26px 8px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .warning-msg.visible {
+      display: block;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 8px;
+      }
+
+      .quiz-header,
+      .status-bar,
+      .questions-container,
+      .quiz-actions {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .score-banner,
+      .warning-msg {
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+
+      .btn-group,
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="quiz-wrapper" aria-labelledby="quizMainTitle">
+    <header class="quiz-header">
+      <div class="eyebrow">
+        <span>CONSAR</span>
+        <span class="eyebrow-dot">•</span>
+        <span>Educación Financiera y Previsional</span>
+      </div>
+      <h1 id="quizMainTitle" class="quiz-title">Simulacro: Afore, SIEFORES y Ahorro para el Retiro</h1>
+      <p class="quiz-instructions">
+        Selecciona la opción correcta en cada reactivo. Puedes verificar tu retroalimentación con el botón <strong>Revisar respuestas</strong> y registrar tu calificación en la plataforma con el botón <strong>Enviar</strong> de Open edX.
+      </p>
+    </header>
+
+    <div class="status-bar" aria-live="polite">
+      <span id="progressText" class="progress-info">0 de 5 preguntas respondidas</span>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="scoreBanner" class="score-banner" role="status" aria-live="polite">
+      <div>
+        <div id="scoreSummaryTitle" class="score-summary-title">Resultado del simulacro</div>
+        <div id="scoreSummarySub" class="score-summary-sub">Puntaje proporcional para plataforma: 0.0</div>
+      </div>
+      <div id="scorePill" class="score-pill">0 / 5 (0%)</div>
+    </div>
+
+    <section id="questionsContainer" class="questions-container" aria-label="Reactivos del cuestionario"></section>
+
+    <div id="warningMsg" class="warning-msg" role="alert"></div>
+
+    <footer class="quiz-actions">
+      <div class="btn-group">
+        <button type="button" id="btnCheckLocal" class="btn btn-primary">Revisar respuestas</button>
+        <button type="button" id="btnResetQuiz" class="btn btn-secondary">Limpiar selección</button>
+      </div>
+      <span class="edx-hint" id="modeHint">Recuerda presionar "Enviar" debajo del ejercicio para guardar tu calificación.</span>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+     * Librería ligera Mozilla JSChannel (embebida para no depender de archivos
+     * externos cuando Open edX carga el ejercicio desde otro dominio con sop="false")
+     * ========================================================================= */
+    !function(e,t){if(!e.Channel){e.Channel=t()}}(window,(function(){"use strict";return function(){var e=Math.floor(1000001*Math.random()),t={};function n(e){return Array.isArray?Array.isArray(e):-1!=e.constructor.toString().indexOf("Array")}var o={},r=function(e){try{var n=JSON.parse(e.data);if("object"!=typeof n||null===n)throw"malformed"}catch(e){return}var r,i,a,s=e.source,c=e.origin;if("string"==typeof n.method){var d=n.method.split("::");2==d.length?(r=d[0],a=d[1]):a=n.method}if(void 0!==n.id&&(i=n.id),"string"==typeof a){var l=!1;if(t[c]&&t[c][r])for(var f=0;f<t[c][r].length;f++)if(t[c][r][f].win===s){t[c][r][f].handler(c,a,n),l=!0;break}if(!l&&t["*"]&&t["*"][r])for(f=0;f<t["*"][r].length;f++)if(t["*"][r][f].win===s){t["*"][r][f].handler(c,a,n);break}}else void 0!==i&&o[i]&&o[i](c,a,n)};return window.addEventListener?window.addEventListener("message",r,!1):window.attachEvent&&window.attachEvent("onmessage",r),{build:function(r){var i=function(e){if(r.debugOutput&&window.console&&window.console.log){try{"string"!=typeof e&&(e=JSON.stringify(e))}catch(e){}window.console.log("["+c+"] "+e)}};if(!window.postMessage)throw"jschannel cannot run this browser, no postMessage";if(!window.JSON||!window.JSON.stringify||!window.JSON.parse)throw"jschannel cannot run this browser, no JSON parsing/serialization";if("object"!=typeof r)throw"Channel build invoked without a proper object argument";if(!r.window||!r.window.postMessage)throw"Channel.build() called without a valid window argument";window===r.window&&i("target window is same as present window -- use at your own risk");var a,s=!1;"string"==typeof r.origin&&("*"===r.origin?s=!0:null!==(a=r.origin.match(/^https?:\/\/(?:[-a-zA-Z0-9_\.])+(?::\d+)?/))&&(r.origin=a[0].toLowerCase(),s=!0));if(!s)throw"Channel.build() called with an invalid origin";if(void 0!==r.scope){if("string"!=typeof r.scope)throw"scope, when specified, must be a string";if(r.scope.split("::").length>1)throw"scope may not contain double colons: '::'"}else r.scope="__default";var c=function(){for(var e="",t="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",n=0;n<5;n++)e+=t.charAt(Math.floor(62*Math.random()));return e}(),d={},l={},f={},u=!1,h=[],p=[],m=function(e,t,a){if("function"==typeof r.gotMessageObserver)try{r.gotMessageObserver(e,a)}catch(e){i("gotMessageObserver() raised an exception: "+e.toString())}if(a.id&&t){f[a.id]={};var s=function(e,t,n){var o=!1,r=!1;return{origin:t,invoke:function(t,o){if(!f[e])throw"attempting to invoke a callback of a nonexistent transaction: "+e;for(var r=!1,i=0;i<n.length;i++)if(t===n[i]){r=!0;break}if(!r)throw"request supports no such callback '"+t+"'";w({id:e,callback:t,params:o})},error:function(t,n){if(r=!0,!f[e])throw"error called for nonexistent message: "+e;delete f[e],w({id:e,error:t,message:n})},complete:function(t){if(r=!0,!f[e])throw"complete called for nonexistent message: "+e;delete f[e],w({id:e,result:t})},delayReturn:function(e){return"boolean"==typeof e&&(o=!0===e),o},completed:function(){return r}}}(a.id,e,a.callbacks?a.callbacks:[]);if(d[t])try{if(a.callbacks&&n(a.callbacks)&&a.callbacks.length>0)for(var c=0;c<a.callbacks.length;c++){for(var u=a.callbacks[c],h=a.params,p=u.split("/"),m=0;m<p.length-1;m++){var g=p[m];"object"!=typeof h[g]&&(h[g]={}),h=h[g]}h[p[p.length-1]]=function(){var e=u;return function(t){return s.invoke(e,t)}}()}var b=d[t](s,a.params);s.delayReturn()||s.completed()||s.complete(b)}catch(e){var y="runtime_error",v=null;if("string"==typeof e?v=e:"object"==typeof e&&(e instanceof Error?(y=e.constructor.name,v=e.message):e&&n(e)&&2==e.length?(y=e[0],v=e[1]):"string"==typeof e.error&&(y=e.error,e.message?"string"==typeof e.message?v=e.message:e=e.message:v="")),null===v)try{void 0===(v=JSON.stringify(e))&&(v=e.toString())}catch(t){v=e.toString()}s.error(y,v)}else s.error("method_not_found","No method '"+t+"' was (yet) bound by the provider")}else a.id&&a.callback?l[a.id]&&l[a.id].callbacks&&l[a.id].callbacks[a.callback]?l[a.id].callbacks[a.callback](a.params):i("ignoring invalid callback, id:"+a.id+" ("+a.callback+")"):a.id?l[a.id]?(a.error?l[a.id].error&&l[a.id].error(a.error,a.message):void 0!==a.result?l[a.id].success(a.result):l[a.id].success(),delete l[a.id],delete o[a.id]):i("ignoring invalid response: "+a.id):t&&d[t]&&d[t]({origin:e},a.params)};!function(e,n,o,r){function i(t){for(var n=0;n<t.length;n++)if(t[n].win===e)return!0;return!1}var a=!1;if("*"===n){for(var s in t)if(t.hasOwnProperty(s)&&"*"!==s&&"object"==typeof t[s][o]&&(a=i(t[s][o])))break}else t["*"]&&t["*"][o]&&(a=i(t["*"][o])),!a&&t[n]&&t[n][o]&&(a=i(t[n][o]));if(a)throw"A channel is already bound to the same window which overlaps with origin '"+n+"' and has scope '"+o+"'";"object"!=typeof t[n]&&(t[n]={}),"object"!=typeof t[n][o]&&(t[n][o]=[]),t[n][o].push({win:e,handler:r})}(r.window,r.origin,r.scope,m);var g=function(e){return[r.scope,e].join("::")},w=function(e,t){if(!e)throw"postMessage called with null message";if(t||u){if("function"==typeof r.postMessageObserver)try{r.postMessageObserver(r.origin,e)}catch(e){i("postMessageObserver() raised an exception: "+e.toString())}i("post message: "+JSON.stringify(e)+" with origin "+r.origin),r.window.postMessage(JSON.stringify(e),r.origin)}else i("queue message: "+JSON.stringify(e)),h.push(e)},b=function(e,t){var n;e=[].concat(e);for(var o=0;o<e.length;o++)t[n=e[o].toString()]=function(e){return function(t,n,o){n?y.call({method:e,params:t,success:n,error:o}):y.notify({method:e,params:t})}}(n)},y={remote:{},unbind:function(e,t){if(d[e]){if(!delete d[e])throw"can't delete method: "+e;return r.publish&&!t&&(u?y.notify({method:"__unbind",params:e}):p.push({action:"unbind",method:e})),!0}return!1},bind:function(e,t,n){if(!e||"string"!=typeof e)throw"'method' argument to bind must be string";if(!t||"function"!=typeof t)throw"callback missing from bind params";if(d[e])throw"method '"+e+"' is already bound!";return d[e]=t,r.publish&&!n&&(u?y.notify({method:"__bind",params:e}):p.push({action:"bind",method:e})),this},call:function(t){if(!t)throw"missing arguments to call function";if(!t.method||"string"!=typeof t.method)throw"'method' argument to call must be string";if(!t.success||"function"!=typeof t.success)throw"'success' callback missing from call";var n={},r=[],i=[],a=function(e,t){if(i.indexOf(t)>=0)throw"params cannot be a recursive data structure";if(t&&i.push(t),"object"==typeof t)for(var o in t)if(t.hasOwnProperty(o)){var s=e+(e.length?"/":"")+o;"function"==typeof t[o]?(n[s]=t[o],r.push(s),delete t[o]):"object"==typeof t[o]&&a(s,t[o])}};a("",t.params);var s,c,d,f={id:e,method:g(t.method),params:t.params};r.length&&(f.callbacks=r),t.timeout&&(s=e,c=t.timeout,d=g(t.method),window.setTimeout((function(){if(l[s]){var e="timeout ("+c+"ms) exceeded on method '"+d+"'";l[s].error&&l[s].error("timeout_error",e),delete l[s],delete o[s]}}),c)),l[e]={callbacks:n,error:t.error,success:t.success},o[e]=m,e++,w(f)},notify:function(e){if(!e)throw"missing arguments to notify function";if(!e.method||"string"!=typeof e.method)throw"'method' argument to notify must be string";w({method:g(e.method),params:e.params})},destroy:function(){!function(e,n,o){for(var r=t[n][o],i=0;i<r.length;i++)r[i].win===e&&r.splice(i,1);0===t[n][o].length&&delete t[n][o]}(r.window,r.origin,r.scope),window.removeEventListener?window.removeEventListener("message",m,!1):window.detachEvent&&window.detachEvent("onmessage",m),u=!1,d={},f={},l={},r.origin=null,h=[],i("channel destroyed"),c=""}};return y.bind("__ready",(function(e,t){if(i("ready msg received"),u&&!r.reconnect)throw"received ready message while in ready state.";u=!0,c.length<6&&("publish-request"===t.type?c+="-R":c+="-L"),i("ready msg accepted."),"publish-request"===t.type&&y.notify({method:"__ready",params:{type:"publish-reply",publish:p}});for(var n=0;n<t.publish.length;n++)"bind"===t.publish[n].action?b([t.publish[n].method],y.remote):delete y.remote[t.publish[n].method];for(r.reconnect||y.unbind("__ready",!0);h.length;)w(h.splice(0,1)[0]);p=[],"function"==typeof r.onReady&&r.onReady(y)}),!0),y.bind("__bind",(function(e,t){b([t],y.remote)}),!0),y.bind("__unbind",(function(e,t){y.remote[t]&&delete y.remote[t]}),!0),r.remote&&b(r.remote,y.remote),setTimeout((function(){c.length>0&&w({method:g("__ready"),params:{type:"publish-request",publish:p}},!0)}),0),y}}}()}));
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+       * BANCO DE PREGUNTAS EDITABLE
+       * Puedes agregar, quitar o modificar preguntas libremente:
+       * - "correcta": índice de la opción correcta (0 = A, 1 = B, 2 = C, 3 = D)
+       * ===================================================================== */
+      const PREGUNTAS = [
+        {
+          id: "q1",
+          tema: "Afore",
+          pregunta: "¿Cuál es la función principal de una Afore dentro del Sistema de Ahorro para el Retiro (SAR)?",
+          opciones: [
+            "Otorgar créditos hipotecarios y préstamos personales con cargo directo a la nómina.",
+            "Administrar, resguardar e invertir los recursos de la Cuenta Individual del trabajador para su pensión.",
+            "Fijar el monto de los impuestos federales aplicables a las jubilaciones en México.",
+            "Sustituir las prestaciones médicas del IMSS y del ISSSTE durante la etapa laboral."
+          ],
+          correcta: 1,
+          explicacion: "Las Afores son instituciones financieras supervisadas por CONSAR dedicadas exclusivamente a administrar e invertir los recursos de la Cuenta Individual de cada trabajador."
+        },
+        {
+          id: "q2",
+          tema: "SIEFORES Generacionales",
+          pregunta: "¿Cómo operan las SIEFORES Generacionales en las que se invierte el ahorro de los trabajadores?",
+          opciones: [
+            "Asignan un fondo según el año de nacimiento del trabajador y ajustan gradualmente el riesgo conforme se acerca su retiro.",
+            "Invierten exactamente en los mismos instrumentos sin importar la edad del trabajador.",
+            "Obligan al trabajador a cambiar manualmente de fondo cada año calendario.",
+            "Solo permiten invertir recursos a partir de los 60 años cumplidos."
+          ],
+          correcta: 0,
+          explicacion: "En el esquema de SIEFORES Generacionales permaneces en el fondo asociado a tu generación y su estrategia de inversión evoluciona automáticamente hacia activos más conservadores con el paso del tiempo."
+        },
+        {
+          id: "q3",
+          tema: "Ahorro Voluntario",
+          pregunta: "¿Qué ventaja ofrece realizar Ahorro Voluntario en tu Cuenta Individual Afore?",
+          opciones: [
+            "Congela los rendimientos de la cuenta para evitar cualquier variación del mercado.",
+            "Solo puede retirarse al cumplir 75 años sin excepción.",
+            "Incrementa el monto estimado de tu pensión, genera rendimientos competitivos y puede brindar beneficios fiscales.",
+            "Elimina la obligación patronal de realizar aportaciones bimestrales."
+          ],
+          correcta: 2,
+          explicacion: "El Ahorro Voluntario te permite hacer crecer tu patrimonio con rendimientos competitivos, flexibilidad de plazos y posibles beneficios de deducibilidad fiscal."
+        },
+        {
+          id: "q4",
+          tema: "Regulación y Supervisión",
+          pregunta: "¿Qué organismo público regula y supervisa a las Afores para proteger los ahorros pensionarios de los trabajadores?",
+          opciones: [
+            "El Banco Mundial.",
+            "La Comisión Nacional del Sistema de Ahorro para el Retiro (CONSAR).",
+            "El Servicio de Administración Tributaria (SAT).",
+            "La Procuraduría Federal del Consumidor (PROFECO)."
+          ],
+          correcta: 1,
+          explicacion: "La CONSAR establece las reglas, vigila que las Afores cumplan con el régimen de inversión y supervisa el resguardo transparente de los recursos de los trabajadores."
+        },
+        {
+          id: "q5",
+          tema: "Seguimiento de tu Cuenta",
+          pregunta: "¿Con qué periodicidad mínima tu Afore debe enviarte tu Estado de Cuenta para verificar saldo, aportaciones y rendimientos?",
+          opciones: [
+            "Únicamente una vez cada cinco años.",
+            "Solo al momento de tramitar la pensión.",
+            "Al menos tres veces al año (cuatrimestralmente).",
+            "Cada vez que cambias de empleo exclusivamente."
+          ],
+          correcta: 2,
+          explicacion: "Por ley, las Afores envían el Estado de Cuenta al menos tres veces al año (en enero, mayo y septiembre), además de poder consultarlo en cualquier momento en AforeMóvil o AforeWeb."
+        }
+      ];
+
+      const LETRAS = ["A", "B", "C", "D", "E", "F"];
+
+      // Estado interno del cuestionario
+      let estado = {
+        selections: {}, // { q1: 1, q2: 0, ... }
+        reviewed: false
+      };
+
+      const containerEl = document.getElementById("questionsContainer");
+      const progressTextEl = document.getElementById("progressText");
+      const progressFillEl = document.getElementById("progressFill");
+      const scoreBannerEl = document.getElementById("scoreBanner");
+      const scoreSummaryTitleEl = document.getElementById("scoreSummaryTitle");
+      const scoreSummarySubEl = document.getElementById("scoreSummarySub");
+      const scorePillEl = document.getElementById("scorePill");
+      const warningMsgEl = document.getElementById("warningMsg");
+      const modeHintEl = document.getElementById("modeHint");
+
+      // Si se abre fuera de un iframe (prueba local), adaptar aviso inferior
+      if (window.parent === window) {
+        modeHintEl.textContent = "Modo vista previa local — funciones JSInput activas para pruebas.";
+      }
+
+      /* ---------------------------------------------------------------------
+       * Cálculo del puntaje en proporción decimal de 0.0 a 1.0 (ej. 3/5 = 0.6)
+       * --------------------------------------------------------------------- */
+      function calcularResultados() {
+        const total = PREGUNTAS.length;
+        let correctas = 0;
+        let respondidas = 0;
+
+        for (let i = 0; i < total; i++) {
+          const q = PREGUNTAS[i];
+          const sel = estado.selections[q.id];
+          if (typeof sel === "number" && sel >= 0) {
+            respondidas++;
+            if (sel === q.correcta) {
+              correctas++;
+            }
+          }
+        }
+
+        const proporcion = total > 0 ? Number((correctas / total).toFixed(4)) : 0;
+        return {
+          correct: correctas,
+          answered: respondidas,
+          total: total,
+          score: proporcion
+        };
+      }
+
+      /* ---------------------------------------------------------------------
+       * Renderizado completo del cuestionario y retroalimentación visual
+       * --------------------------------------------------------------------- */
+      function renderQuiz() {
+        containerEl.innerHTML = "";
+        const res = calcularResultados();
+
+        // Actualizar barra de progreso
+        progressTextEl.textContent = res.answered + " de " + res.total + " preguntas respondidas";
+        const pctAnswered = res.total > 0 ? Math.round((res.answered / res.total) * 100) : 0;
+        progressFillEl.style.width = pctAnswered + "%";
+
+        // Actualizar banner de calificación si ya se revisó
+        if (estado.reviewed) {
+          const pctScore = Math.round(res.score * 100);
+          scoreBannerEl.className = "score-banner visible";
+          if (res.score < 0.6) {
+            scoreBannerEl.classList.add("low-score");
+            scoreSummaryTitleEl.textContent = "Te recomendamos repasar los temas clave";
+          } else if (res.score < 1.0) {
+            scoreBannerEl.classList.add("mid-score");
+            scoreSummaryTitleEl.textContent = "¡Buen desempeño en el simulacro!";
+          } else {
+            scoreSummaryTitleEl.textContent = "¡Excelente! Dominas todos los reactivos";
+          }
+          scoreSummarySubEl.textContent =
+            "Puntaje decimal calculado (0.0 a 1.0): " + res.score;
+          scorePillEl.textContent =
+            res.correct + " / " + res.total + " aciertos (" + pctScore + "%)";
+        } else {
+          scoreBannerEl.className = "score-banner";
+        }
+
+        // Construir cada tarjeta de pregunta
+        PREGUNTAS.forEach(function (q, index) {
+          const seleccionUsuario = estado.selections[q.id];
+          const tieneSeleccion = typeof seleccionUsuario === "number";
+          const esCorrecta = tieneSeleccion && seleccionUsuario === q.correcta;
+
+          const card = document.createElement("article");
+          card.className = "question-card";
+          if (estado.reviewed) {
+            card.classList.add(esCorrecta ? "is-correct" : "is-incorrect");
+          }
+
+          // Cabecera de pregunta
+          const meta = document.createElement("div");
+          meta.className = "question-meta";
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "question-number";
+          numSpan.textContent = "Pregunta " + (index + 1) + " · " + q.tema;
+
+          const badgeSpan = document.createElement("span");
+          badgeSpan.className = "question-badge";
+          if (estado.reviewed) {
+            badgeSpan.textContent = esCorrecta
+              ? "✔ Correcta"
+              : (tieneSeleccion ? "✘ Incorrecta" : "✘ Sin responder");
+          }
+
+          meta.appendChild(numSpan);
+          meta.appendChild(badgeSpan);
+          card.appendChild(meta);
+
+          // Enunciado
+          const qText = document.createElement("div");
+          qText.className = "question-text";
+          qText.textContent = q.pregunta;
+          card.appendChild(qText);
+
+          // Opciones
+          const optList = document.createElement("div");
+          optList.className = "options-list";
+
+          q.opciones.forEach(function (textoOpcion, optIdx) {
+            const label = document.createElement("label");
+            label.className = "option-label";
+
+            const marcada = seleccionUsuario === optIdx;
+            if (!estado.reviewed && marcada) {
+              label.classList.add("selected");
+            }
+            if (estado.reviewed) {
+              if (optIdx === q.correcta) {
+                label.classList.add("correct-choice");
+              } else if (marcada && optIdx !== q.correcta) {
+                label.classList.add("wrong-choice");
+              }
+            }
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.className = "option-radio";
+            radio.name = "preg_" + q.id;
+            radio.value = String(optIdx);
+            radio.checked = marcada;
+
+            radio.addEventListener("change", function () {
+              estado.selections[q.id] = optIdx;
+              // Si cambia una respuesta tras haber revisado, ocultar aviso y actualizar vista
+              warningMsgEl.classList.remove("visible");
+              if (estado.reviewed) {
+                estado.reviewed = false;
+              }
+              renderQuiz();
+            });
+
+            const letterSpan = document.createElement("span");
+            letterSpan.className = "option-letter";
+            letterSpan.textContent = (LETRAS[optIdx] || "") + ")";
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = textoOpcion;
+
+            label.appendChild(radio);
+            label.appendChild(letterSpan);
+            label.appendChild(textSpan);
+            optList.appendChild(label);
+          });
+
+          card.appendChild(optList);
+
+          // Retroalimentación explicativa
+          const feedback = document.createElement("div");
+          feedback.className = "feedback-box";
+          const prefix = document.createElement("strong");
+          prefix.textContent = esCorrecta
+            ? "¡Correcto! "
+            : "Respuesta correcta: " + (LETRAS[q.correcta] || "") + "). ";
+          feedback.appendChild(prefix);
+          feedback.appendChild(document.createTextNode(q.explicacion));
+          card.appendChild(feedback);
+
+          containerEl.appendChild(card);
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+       * Botones interactivos locales
+       * --------------------------------------------------------------------- */
+      document.getElementById("btnCheckLocal").addEventListener("click", function () {
+        const res = calcularResultados();
+        if (res.answered === 0) {
+          warningMsgEl.textContent = "Selecciona al menos una respuesta antes de revisar el simulacro.";
+          warningMsgEl.classList.add("visible");
+          return;
+        }
+        warningMsgEl.classList.remove("visible");
+        estado.reviewed = true;
+        renderQuiz();
+        scoreBannerEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("btnResetQuiz").addEventListener("click", function () {
+        estado = { selections: {}, reviewed: false };
+        warningMsgEl.classList.remove("visible");
+        renderQuiz();
+      });
+
+      /* =====================================================================
+       * FUNCIONES REQUERIDAS POR OPEN EDX (JSInput: getGrade, getState, setState)
+       * ===================================================================== */
+
+      /**
+       * Devuelve como cadena JSON los datos de calificación incluyendo la
+       * proporción decimal de 0.0 a 1.0 (ej. 3/5 = 0.6).
+       */
+      function getGrade() {
+        estado.reviewed = true;
+        renderQuiz();
+        const res = calcularResultados();
+        return JSON.stringify({
+          score: res.score,
+          correct: res.correct,
+          total: res.total
+        });
+      }
+
+      /**
+       * Guarda el estado actual de respuestas del participante en Open edX.
+       */
+      function getState() {
+        const res = calcularResultados();
+        return JSON.stringify({
+          selections: estado.selections,
+          reviewed: estado.reviewed,
+          score: res.score,
+          correct: res.correct,
+          total: res.total
+        });
+      }
+
+      /**
+       * Restaura el estado guardado previamente por Open edX.
+       * Soporta tanto llamada directa setState(stateStr) como llamada vía
+       * JSChannel donde los argumentos son (transaction, stateStr).
+       */
+      function setState() {
+        const rawArg = arguments.length > 1 ? arguments[1] : arguments[0];
+        if (!rawArg) return;
+
+        try {
+          const parsed = typeof rawArg === "string" ? JSON.parse(rawArg) : rawArg;
+          if (parsed && typeof parsed === "object") {
+            estado.selections =
+              parsed.selections && typeof parsed.selections === "object"
+                ? parsed.selections
+                : {};
+            estado.reviewed = Boolean(parsed.reviewed);
+            renderQuiz();
+          }
+        } catch (err) {
+          console.warn("No se pudo restaurar el estado previo en setState:", err);
+        }
+      }
+
+      // Exponer funciones en window (para pruebas locales o mismo origen sop="true")
+      window.getGrade = getGrade;
+      window.getState = getState;
+      window.setState = setState;
+      window.SimulacroCONSAR = {
+        getGrade: getGrade,
+        getState: getState,
+        setState: setState
+      };
+
+      // Conectar mediante JSChannel hacia Open edX cuando corre embebido en iframe
+      let channel = null;
+      if (window.parent !== window && window.Channel) {
+        try {
+          channel = window.Channel.build({
+            window: window.parent,
+            origin: "*",
+            scope: "JSInput"
+          });
+          channel.bind("getGrade", getGrade);
+          channel.bind("getState", getState);
+          channel.bind("setState", setState);
+        } catch (channelErr) {
+          console.warn("Aviso al inicializar JSChannel:", channelErr);
+        }
+      }
+
+      // Render inicial
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
